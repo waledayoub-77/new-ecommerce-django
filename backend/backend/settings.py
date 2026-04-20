@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'orders',
     'cart',
     'core',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
