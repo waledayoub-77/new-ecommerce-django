@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { fetchProducts, getImageUrl } from "@/lib/api";
+import { fetchProducts } from "@/lib/supabase/supabase-service";
 import type { Product } from "@/lib/types";
 
 type SortOption = "-created_at" | "price" | "-price";

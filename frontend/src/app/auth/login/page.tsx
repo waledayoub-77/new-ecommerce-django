@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { loginUser } from "@/lib/api";
-import { setAuthSession } from "@/lib/authStorage";
+import { signInWithEmail } from "@/lib/supabase/supabase-service";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -19,8 +18,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const tokens = await loginUser({ username, password });
-      setAuthSession(tokens.access, tokens.refresh, username);
+      await signInWithEmail(email, password);
       router.push("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.");
@@ -37,10 +35,10 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <input
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            type="text"
-            placeholder="Username"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            type="email"
+            placeholder="Email"
             className="w-full rounded-md border border-line px-3 py-2.5 text-sm"
             required
           />

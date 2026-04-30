@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { loginUser, registerUser } from "@/lib/api";
-import { setAuthSession } from "@/lib/authStorage";
+import { signUpWithEmail } from "@/lib/supabase/supabase-service";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -20,10 +19,9 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      await registerUser({ username, email, password });
-      const tokens = await loginUser({ username, password });
-      setAuthSession(tokens.access, tokens.refresh, username);
-      router.push("/dashboard");
+      await signUpWithEmail(email, password, username);
+      // Redirect to login after successful signup
+      router.push("/auth/login?message=Check%20your%20email%20to%20confirm%20your%20account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed.");
     } finally {

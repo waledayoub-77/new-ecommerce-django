@@ -5,7 +5,7 @@ import FeaturedProductsSection from "@/components/home/FeaturedProductsSection";
 import HeroSection from "@/components/home/HeroSection";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import PromoSection from "@/components/home/PromoSection";
-import { fetchProducts } from "@/lib/api";
+import { fetchProducts } from "@/lib/supabase/supabase-service";
 import type { Product } from "@/lib/types";
 import { useEffect, useMemo, useState } from "react";
 
@@ -16,7 +16,7 @@ export default function Home() {
   useEffect(() => {
     async function loadHomeData() {
       try {
-        const response = await fetchProducts({ page: 1 });
+        const response = await fetchProducts({ page: 1, limit: 8 });
         setProducts(response.results);
       } catch (error) {
         console.error(error);
