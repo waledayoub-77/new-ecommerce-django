@@ -1,0 +1,7 @@
+Django==6.0.4
+djangorestframework
+djangorestframework-simplejwt
+django-filter
+dj-database-url
+python-dotenv
+psycopg[binary]

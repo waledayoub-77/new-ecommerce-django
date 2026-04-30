@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#f0f3f7"/>
+  <rect x="60" y="60" width="1080" height="780" rx="24" fill="#ffffff" stroke="#d7dde8" stroke-width="6"/>
+  <circle cx="420" cy="390" r="140" fill="#22c43a" opacity="0.15"/>
+  <rect x="290" y="300" width="440" height="180" rx="18" fill="#22c43a" opacity="0.3"/>
+  <text x="600" y="620" text-anchor="middle" font-family="Arial, sans-serif" font-size="56" font-weight="700" fill="#1f2430">Shopmart Product</text>
+</svg>
